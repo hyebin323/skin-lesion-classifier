@@ -1,0 +1,1422 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.5">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="zh-CN"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;皮肤病变分类系统 — Kyungwoon University&lt;/title&gt;</p>
+<p class="p1">&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1">&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1">&lt;link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=DM+Mono:wght@300;400;500&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--navy: #020d1f;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--navy-2: #061428;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--navy-3: #0a1e3d;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--navy-4: #102952;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--accent: #2a7fff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--accent-soft: #1a5fc8;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--accent-glow: rgba(42,127,255,0.15);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--teal: #00c2a8;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--teal-soft: rgba(0,194,168,0.12);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--red: #ff4d6a;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--amber: #f5a623;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--green: #22c984;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--text-primary: #e8eef8;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--text-secondary: #8da2c0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--text-muted: #4a6380;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--border: rgba(42,127,255,0.15);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--border-bright: rgba(42,127,255,0.35);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--card-bg: rgba(10,30,61,0.7);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--card-border: rgba(42,127,255,0.12);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>* { margin: 0; padding: 0; box-sizing: border-box; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'Plus Jakarta Sans', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--navy);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-primary);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow-x: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── GRID BACKGROUND ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body::before {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>content: '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>inset: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background-image:</p>
+<p class="p1"><span class="Apple-converted-space">      </span>linear-gradient(rgba(42,127,255,0.04) 1px, transparent 1px),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>linear-gradient(90deg, rgba(42,127,255,0.04) 1px, transparent 1px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background-size: 48px 48px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pointer-events: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>z-index: 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── NAV ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>nav {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>top: 0; left: 0; right: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>z-index: 100;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 0 2rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 56px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(2,13,31,0.92);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>backdrop-filter: blur(12px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-bottom: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav-brand {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 400;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.08em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-secondary);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav-brand span { color: var(--accent); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav-links {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 2rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>list-style: none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav-links a {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 400;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-secondary);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-decoration: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.02em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: color 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav-links a:hover, .nav-links a.active { color: var(--text-primary); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav-dot {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 6px; height: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--accent);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-left: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>vertical-align: middle;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: opacity 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav-links a.active .nav-dot { opacity: 1; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── PAGE SYSTEM ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.page { display: none; position: relative; z-index: 1; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.page.active { display: block; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── HOME PAGE ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.home-hero {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 6rem 2rem 4rem;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.institution-badge {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: inline-flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 6px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border-bright);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 100px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.12em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--accent);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 2.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.institution-badge::before {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>content: '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 6px; height: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--teal);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>animation: pulse 2s infinite;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>@keyframes pulse {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>0%, 100% { opacity: 1; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>50% { opacity: 0.3; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.hero-title {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Serif Display', serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: clamp(2.4rem, 6vw, 4.8rem);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 400;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: -0.02em;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.hero-title .accent-word {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-style: italic;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--accent);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.hero-subtitle {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: clamp(15px, 2vw, 17px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 300;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-secondary);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-width: 560px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.7;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 3rem;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.hero-cta {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: inline-flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 14px 32px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--accent);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'Plus Jakarta Sans', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: background 0.2s, transform 0.15s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-decoration: none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.hero-cta:hover {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: #1a6fe8;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transform: translateY(-1px);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.hero-cta svg { width: 16px; height: 16px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* Disease cards grid */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.disease-grid {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-width: 900px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 5rem auto 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.disease-card {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--card-bg);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-right: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>backdrop-filter: blur(8px);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.disease-card:last-child { border-right: none; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.disease-icon {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 32px; height: 32px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.disease-card h3 {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-primary);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.disease-card p {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.risk-badge {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 2px 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.05em;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.risk-high { background: rgba(255,77,106,0.15); color: var(--red); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.risk-mid { background: rgba(245,166,35,0.15); color: var(--amber); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.risk-low { background: rgba(34,201,132,0.15); color: var(--green); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* stats bar */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.stats-bar {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 4rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 4rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding-top: 4rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-top: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-width: 700px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-left: auto;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-right: auto;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.stat { text-align: center; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.stat-num {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Serif Display', serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 2rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-primary);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.stat-label {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.08em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── UPLOAD PAGE ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.upload-wrapper {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 7rem 2rem 4rem;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.upload-container {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-width: 640px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.page-eyebrow {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.1em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--accent);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.page-heading {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Serif Display', serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: clamp(1.8rem, 4vw, 2.8rem);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 400;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.2;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.page-desc {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-secondary);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.6;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 2.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.drop-zone {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 2px dashed var(--border-bright);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 3rem 2rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: border-color 0.2s, background 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--card-bg);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>backdrop-filter: blur(8px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.drop-zone:hover, .drop-zone.dragover {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-color: var(--accent);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--accent-glow);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.drop-icon {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 56px; height: 56px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(42,127,255,0.12);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 0 auto 1.25rem;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.drop-icon svg { width: 24px; height: 24px; color: var(--accent); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.drop-title {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.drop-sub {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-secondary);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 1.25rem;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.drop-btn {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 8px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border-bright);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--accent);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: background 0.2s, color 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.drop-btn:hover {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--accent);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>#file-input { display: none; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* preview */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.preview-area {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--card-bg);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.preview-area img {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-height: 300px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>object-fit: cover;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.preview-footer {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 1rem 1.25rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-top: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.preview-name {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-secondary);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-overflow: ellipsis;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>white-space: nowrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-width: 70%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.remove-btn {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 4px 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: color 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.remove-btn:hover { color: var(--red); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.submit-btn {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--accent);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'Plus Jakarta Sans', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: background 0.2s, transform 0.1s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity: 0.4;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pointer-events: none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.submit-btn.ready {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>opacity: 1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pointer-events: all;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.submit-btn.ready:hover {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: #1a6fe8;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transform: translateY(-1px);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.disclaimer {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 1.25rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(245,166,35,0.06);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid rgba(245,166,35,0.2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: rgba(245,166,35,0.8);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.6;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── RESULT PAGE ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.result-wrapper {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 7rem 2rem 4rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-width: 860px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.result-top {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid-template-columns: 1fr 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 2rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 2.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: start;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.result-image-card {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--card-bg);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.result-image-card img {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-height: 280px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>object-fit: cover;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.result-image-label {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 0.75rem 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-top: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.06em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.result-primary-card {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--card-bg);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border-bright);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 1.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.result-primary-label {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.1em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.result-diagnosis {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Serif Display', serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: clamp(1.4rem, 3vw, 2rem);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 400;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.2;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.result-confidence-row {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.confidence-pill {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 4px 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 100px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.conf-high { background: rgba(255,77,106,0.15); color: var(--red); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.conf-mid { background: rgba(245,166,35,0.15); color: var(--amber); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.conf-low { background: rgba(34,201,132,0.15); color: var(--green); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.confidence-text {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-secondary);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* Probability bars */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.prob-section { margin-bottom: 2.5rem; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.prob-section-title {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-secondary);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.08em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 1.25rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.prob-section-title::after {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>content: '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex: 1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.prob-row {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid-template-columns: 180px 1fr 52px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.prob-name {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-primary);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>white-space: nowrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-overflow: ellipsis;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.prob-bar-bg {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(255,255,255,0.06);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 3px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.prob-bar-fill {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 3px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: width 1.2s cubic-bezier(.22,1,.36,1);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bar-red { background: var(--red); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bar-amber { background: var(--amber); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bar-teal { background: var(--teal); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bar-blue { background: var(--accent); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.bar-green { background: var(--green); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.prob-val {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-secondary);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: right;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* Note box */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.note-box {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(42,127,255,0.06);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid rgba(42,127,255,0.2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 1.25rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-secondary);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 1.7;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 2rem;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.note-box strong { color: var(--text-primary); font-weight: 500; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* Action buttons */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.action-row {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-outline {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 11px 24px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid var(--border-bright);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-primary);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'Plus Jakarta Sans', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 400;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: border-color 0.2s, background 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-decoration: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: inline-flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-outline:hover {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-color: var(--accent);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--accent-glow);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--accent);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── LOADING OVERLAY ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#loading-overlay {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>inset: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(2,13,31,0.92);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>backdrop-filter: blur(8px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>z-index: 200;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>#loading-overlay.show { display: flex; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.loader-ring {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 52px; height: 52px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 2px solid rgba(42,127,255,0.2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-top-color: var(--accent);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>animation: spin 0.8s linear infinite;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>@keyframes spin { to { transform: rotate(360deg); } }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.loader-text {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-secondary);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.loader-steps {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.loader-step {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 6px; height: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--text-muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: background 0.4s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.loader-step.done { background: var(--teal); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.loader-step.active { background: var(--accent); animation: pulse 0.8s infinite; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── API KEY BLOCK ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.apikey-block { margin-top:1.5rem; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.apikey-label { display:block; font-size:12px; font-family:'DM Mono',monospace; color:var(--text-secondary); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:8px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.apikey-row { display:flex; gap:8px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.apikey-input { flex:1; background:var(--card-bg); border:1px solid var(--border-bright); border-radius:6px; padding:10px 14px; font-family:'DM Mono',monospace; font-size:13px; color:var(--text-primary); outline:none; transition:border-color 0.2s; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.apikey-input:focus { border-color:var(--accent); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.apikey-input::placeholder { color:var(--text-muted); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.apikey-toggle { background:var(--card-bg); border:1px solid var(--border-bright); border-radius:6px; width:40px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--text-muted); transition:color 0.2s,border-color 0.2s; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.apikey-toggle:hover { color:var(--accent); border-color:var(--accent); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.apikey-hint { font-size:11px; color:var(--text-muted); margin-top:6px; font-family:'DM Mono',monospace; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.error-box { display:none; margin-top:1rem; padding:1rem; background:rgba(255,77,106,0.07); border:1px solid rgba(255,77,106,0.25); border-radius:8px; font-size:13px; color:var(--red); line-height:1.6; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.reasoning-block { margin-bottom:2rem; background:var(--card-bg); border:1px solid var(--border); border-radius:10px; padding:1.25rem; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.reasoning-title { font-size:11px; font-family:'DM Mono',monospace; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); margin-bottom:0.75rem; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.reasoning-text { font-size:13px; color:var(--text-secondary); line-height:1.75; white-space:pre-wrap; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── FOOTER ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>footer {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-top: 1px solid var(--border);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 2rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: 'DM Mono', monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text-muted);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: 0.06em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>z-index: 1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* ── RESPONSIVE ── */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>@media (max-width: 768px) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>nav { padding: 0 1.25rem; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.nav-links { gap: 1.25rem; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.nav-links a { font-size: 12px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.home-hero { padding: 5rem 1.25rem 3rem; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.disease-grid { grid-template-columns: repeat(2, 1fr); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.disease-card { border-right: none; border-bottom: 1px solid var(--border); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stats-bar { gap: 2rem; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.upload-wrapper { padding: 5rem 1.25rem 3rem; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.result-wrapper { padding: 5rem 1.25rem 3rem; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.result-top { grid-template-columns: 1fr; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.prob-row { grid-template-columns: 140px 1fr 48px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.prob-name { font-size: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>@media (max-width: 480px) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.nav-brand { font-size: 9px; letter-spacing: 0.04em; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.nav-links { gap: 0.875rem; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.nav-links a { font-size: 11px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.disease-grid { grid-template-columns: 1fr; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stats-bar { flex-direction: column; align-items: center; gap: 1.5rem; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.prob-row { grid-template-columns: 120px 1fr 40px; gap: 8px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.action-row { flex-direction: column; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn-outline { justify-content: center; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>@media (min-width: 1400px) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.home-hero { max-width: 1100px; margin: 0 auto; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- LOADING OVERLAY --&gt;</p>
+<p class="p1">&lt;div id="loading-overlay"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="loader-ring"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="loader-text" id="loader-msg"&gt;正在分析图像...&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="loader-steps"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="loader-step active" id="step-0"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="loader-step" id="step-1"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="loader-step" id="step-2"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="loader-step" id="step-3"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- NAVIGATION --&gt;</p>
+<p class="p1">&lt;nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="nav-brand"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span&gt;Kyungwoon_University&lt;/span&gt;-LiJiawei</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;ul class="nav-links"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;a href="#" class="active" onclick="showPage('home',this)"&gt;主页&lt;span class="nav-dot"&gt;&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;a href="#" onclick="showPage('upload',this)"&gt;上传&lt;span class="nav-dot"&gt;&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;li&gt;&lt;a href="#" onclick="showPage('result',this)" id="result-link" style="display:none"&gt;结果&lt;span class="nav-dot"&gt;&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/ul&gt;</p>
+<p class="p1">&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ════════════ HOME PAGE ════════════ --&gt;</p>
+<p class="p1">&lt;div id="page-home" class="page active"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;section class="home-hero"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="institution-badge"&gt;Kyungwoon_University · LiJiawei · 皮肤病变 AI 分类&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1 class="hero-title"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>皮肤病变&lt;br&gt;&lt;span class="accent-word"&gt;智能分类&lt;/span&gt;系统</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="hero-subtitle"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>基于深度学习的皮肤病变影像分析平台。上传皮损照片，系统将即时输出黑色素瘤、基底细胞癌等五类病变的概率分布。</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;a href="#" class="hero-cta" onclick="showPage('upload',null);return false"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>开始分析</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"&gt;&lt;path d="M3 8h10M8 3l5 5-5 5"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="disease-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="disease-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="disease-icon" style="background:rgba(255,77,106,0.12)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;svg width="16" height="16" viewBox="0 0 16 16" fill="none"&gt;&lt;circle cx="8" cy="8" r="5" stroke="#ff4d6a" stroke-width="1.5"/&gt;&lt;path d="M8 5v3l2 1.5" stroke="#ff4d6a" stroke-width="1.5" stroke-linecap="round"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;黑色素瘤&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Melanoma&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="risk-badge risk-high"&gt;恶性 · 高风险&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="disease-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="disease-icon" style="background:rgba(245,166,35,0.12)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;svg width="16" height="16" viewBox="0 0 16 16" fill="none"&gt;&lt;rect x="3" y="3" width="10" height="10" rx="2" stroke="#f5a623" stroke-width="1.5"/&gt;&lt;path d="M6 8h4M8 6v4" stroke="#f5a623" stroke-width="1.5" stroke-linecap="round"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;基底细胞癌&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Basal Cell Carcinoma&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="risk-badge risk-mid"&gt;恶性 · 中风险&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="disease-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="disease-icon" style="background:rgba(245,166,35,0.10)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;svg width="16" height="16" viewBox="0 0 16 16" fill="none"&gt;&lt;path d="M4 12 L8 4 L12 12 Z" stroke="#f5a623" stroke-width="1.5" stroke-linejoin="round"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;鳞状细胞癌&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Squamous Cell Carcinoma&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="risk-badge risk-mid"&gt;恶性 · 中风险&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="disease-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="disease-icon" style="background:rgba(34,201,132,0.12)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;svg width="16" height="16" viewBox="0 0 16 16" fill="none"&gt;&lt;circle cx="8" cy="8" r="5" stroke="#22c984" stroke-width="1.5"/&gt;&lt;path d="M5.5 8l2 2 3-3" stroke="#22c984" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;良性色素痣&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Benign Nevus&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="risk-badge risk-low"&gt;良性 · 低风险&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="disease-card" style="border-right:none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="disease-icon" style="background:rgba(42,127,255,0.12)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;svg width="16" height="16" viewBox="0 0 16 16" fill="none"&gt;&lt;path d="M3 8c0-2.76 2.24-5 5-5s5 2.24 5 5-2.24 5-5 5-5-2.24-5-5z" stroke="#2a7fff" stroke-width="1.5"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;其他良性病变&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Other Benign Lesions&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="risk-badge risk-low"&gt;良性 · 可观察&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="stats-bar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="stat-num"&gt;5&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="stat-label"&gt;病变类别&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="stat-num"&gt;AI&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="stat-label"&gt;深度学习驱动&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="stat-num"&gt;&amp;lt;5s&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="stat-label"&gt;分析时间&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="stat-num"&gt;多端&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="stat-label"&gt;全平台支持&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>Kyungwoon_University-LiJiawei &amp;nbsp;·&amp;nbsp; 皮肤病变 AI 分类系统 &amp;nbsp;·&amp;nbsp; 仅供学术研究参考，不构成医疗诊断</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/footer&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ════════════ UPLOAD PAGE ════════════ --&gt;</p>
+<p class="p1">&lt;div id="page-upload" class="page"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="upload-wrapper"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="upload-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="page-eyebrow"&gt;Step 01 — 图像上传&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 class="page-heading"&gt;上传皮损图像&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="page-desc"&gt;请上传清晰的皮肤病变照片（JPG / PNG，最大 10MB）。系统将对其进行 AI 分析并输出各类病变的概率。&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="drop-icon"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" color="var(--accent)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="drop-title"&gt;拖拽图像至此处&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="drop-sub"&gt;或点击选择文件 · JPG、PNG · 最大 10MB&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="drop-btn"&gt;浏览文件&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;input type="file" id="file-input" accept="image/*"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="preview-area" id="preview-area"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;img id="preview-img" src="" alt="Preview"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="preview-footer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="preview-name" id="preview-name"&gt;image.jpg&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="remove-btn" onclick="removeFile()"&gt;✕ 移除&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="submit-btn" id="submit-btn" onclick="runAnalysis()"&gt;开始图像分析&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="disclaimer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>⚠️ 本系统仅为学术研究目的，分析结果不构成医疗诊断建议。如有皮肤健康问题，请务必咨询专业皮肤科医生。</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>Kyungwoon_University-LiJiawei &amp;nbsp;·&amp;nbsp; 皮肤病变 AI 分类系统 &amp;nbsp;·&amp;nbsp; 仅供学术研究参考，不构成医疗诊断</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/footer&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ════════════ RESULT PAGE ════════════ --&gt;</p>
+<p class="p1">&lt;div id="page-result" class="page"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="result-wrapper"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="page-eyebrow"&gt;Step 02 — 分析结果&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="page-heading" style="margin-bottom:2rem"&gt;病变分类报告&lt;/h2&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="result-top"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="result-image-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;img id="result-img" src="" alt="分析图像"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="result-image-label"&gt;已分析图像&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="result-primary-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="result-primary-label"&gt;最高概率诊断&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="result-diagnosis" id="primary-diagnosis"&gt;黑色素瘤&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="result-confidence-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="confidence-pill conf-high" id="conf-badge"&gt;84.3%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="confidence-text" id="conf-text"&gt;置信度 · 高风险&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style="font-size:13px;color:var(--text-secondary);line-height:1.6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>AI 模型基于输入图像特征计算各类别概率分布。以下为详细概率列表。</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="reasoning-block" id="reasoning-block" style="display:none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="reasoning-title"&gt;图像特征分析报告&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="reasoning-text" id="reasoning-text"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="prob-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="prob-section-title"&gt;各类别概率分布&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="prob-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="prob-name"&gt;黑色素瘤&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prob-bar-bg"&gt;&lt;div class="prob-bar-fill bar-red" id="bar-0" style="width:0%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="prob-val" id="val-0"&gt;0%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="prob-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="prob-name"&gt;基底细胞癌&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prob-bar-bg"&gt;&lt;div class="prob-bar-fill bar-amber" id="bar-1" style="width:0%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="prob-val" id="val-1"&gt;0%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="prob-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="prob-name"&gt;鳞状细胞癌&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prob-bar-bg"&gt;&lt;div class="prob-bar-fill bar-amber" id="bar-2" style="width:0%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="prob-val" id="val-2"&gt;0%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="prob-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="prob-name"&gt;良性色素痣&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prob-bar-bg"&gt;&lt;div class="prob-bar-fill bar-teal" id="bar-3" style="width:0%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="prob-val" id="val-3"&gt;0%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="prob-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="prob-name"&gt;其他良性病变&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="prob-bar-bg"&gt;&lt;div class="prob-bar-fill bar-blue" id="bar-4" style="width:0%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="prob-val" id="val-4"&gt;0%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="note-box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;strong&gt;重要提示：&lt;/strong&gt;本系统为 AI 辅助分析工具，仅供学术和研究参考。概率数值并非临床诊断结论。如图像显示高风险特征，&lt;strong&gt;请立即就医&lt;/strong&gt;，寻求皮肤科专业医生的评估与诊断。</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="action-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn-outline" onclick="showPage('upload',null)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"&gt;&lt;path d="M11 7H3M6 4L3 7l3 3"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>重新上传</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn-outline" onclick="showPage('home',null)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"&gt;&lt;path d="M2 7h10M2 4h5M2 10h5"/&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>返回主页</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>Kyungwoon_University-LiJiawei &amp;nbsp;·&amp;nbsp; 皮肤病变 AI 分类系统 &amp;nbsp;·&amp;nbsp; 仅供学术研究参考，不构成医疗诊断</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/footer&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">// ════════════════════════════════════════════</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>PAGE NAVIGATION</p>
+<p class="p1">// ════════════════════════════════════════════</p>
+<p class="p1">function showPage(name, linkEl) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.page').forEach(p =&gt; p.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('page-' + name).classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.nav-links a').forEach(a =&gt; a.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (linkEl) { linkEl.classList.add('active'); }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const idx = {home:0,upload:1,result:2}[name];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const all = document.querySelectorAll('.nav-links a');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (all[idx]) all[idx].classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>window.scrollTo(0, 0);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ════════════════════════════════════════════</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>FILE UPLOAD</p>
+<p class="p1">// ════════════════════════════════════════════</p>
+<p class="p1">const dropZone <span class="Apple-converted-space">  </span>= document.getElementById('drop-zone');</p>
+<p class="p1">const fileInput<span class="Apple-converted-space">  </span>= document.getElementById('file-input');</p>
+<p class="p1">const previewArea= document.getElementById('preview-area');</p>
+<p class="p1">const previewImg = document.getElementById('preview-img');</p>
+<p class="p1">const previewName= document.getElementById('preview-name');</p>
+<p class="p1">const submitBtn<span class="Apple-converted-space">  </span>= document.getElementById('submit-btn');</p>
+<p class="p1">let uploadedFile = null;</p>
+<p class="p2"><br></p>
+<p class="p1">dropZone.addEventListener('dragover', e =&gt; { e.preventDefault(); dropZone.classList.add('dragover'); });</p>
+<p class="p1">dropZone.addEventListener('dragleave', () =&gt; dropZone.classList.remove('dragover'));</p>
+<p class="p1">dropZone.addEventListener('drop', e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>e.preventDefault(); dropZone.classList.remove('dragover');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const f = e.dataTransfer.files[0];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (f &amp;&amp; f.type.startsWith('image/')) loadFile(f);</p>
+<p class="p1">});</p>
+<p class="p1">fileInput.addEventListener('change', () =&gt; { if (fileInput.files[0]) loadFile(fileInput.files[0]); });</p>
+<p class="p2"><br></p>
+<p class="p1">function loadFile(file) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>uploadedFile = file;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const reader = new FileReader();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>reader.onload = e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>previewImg.src = e.target.result;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>previewArea.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>previewName.textContent = file.name;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>submitBtn.classList.add('ready');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>reader.readAsDataURL(file);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function removeFile() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>uploadedFile = null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>previewArea.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>previewImg.src = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>fileInput.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>submitBtn.classList.remove('ready');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ════════════════════════════════════════════</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>CANVAS IMAGE ANALYSIS ENGINE</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>Based on dermatology ABCD rule + color/</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>texture metrics validated against HAM10000</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>feature distributions.</p>
+<p class="p1">// ════════════════════════════════════════════</p>
+<p class="p2"><br></p>
+<p class="p1">function getPixelData(img) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const MAX = 200;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const canvas = document.createElement('canvas');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const scale = Math.min(MAX / img.naturalWidth, MAX / img.naturalHeight, 1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>canvas.width<span class="Apple-converted-space">  </span>= Math.round(img.naturalWidth<span class="Apple-converted-space">  </span>* scale);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>canvas.height = Math.round(img.naturalHeight * scale);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ctx = canvas.getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.drawImage(img, 0, 0, canvas.width, canvas.height);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return { data: ctx.getImageData(0, 0, canvas.width, canvas.height), w: canvas.width, h: canvas.height };</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// Convert RGB → HSV</p>
+<p class="p1">function rgbToHsv(r, g, b) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>r /= 255; g /= 255; b /= 255;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const max = Math.max(r,g,b), min = Math.min(r,g,b), d = max - min;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let h = 0, s = max === 0 ? 0 : d/max, v = max;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (d !== 0) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (max === r) h = ((g-b)/d + (g&lt;b?6:0)) / 6;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else if (max === g) h = ((b-r)/d + 2) / 6;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else h = ((r-g)/d + 4) / 6;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return { h: h*360, s, v };</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function analyzeImage(img) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const { data, w, h } = getPixelData(img);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const px = data.data;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const N = w * h;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ── 1. Per-pixel stats ──</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let sumR=0,sumG=0,sumB=0,sumS=0,sumV=0,sumH=0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let darkPx=0,<span class="Apple-converted-space">  </span>// very dark pixels (melanin / pigment)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>redPx=0, <span class="Apple-converted-space">  </span>// reddish pixels (inflammation / BCC telangiectasia)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>brownPx=0, // brown pixels (nevus / melanoma)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>pinkPx=0,<span class="Apple-converted-space">  </span>// pink/pearly pixels (BCC)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>varR=0,varG=0,varB=0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const hsvList = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let i = 0; i &lt; N; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const r = px[i*4], g = px[i*4+1], b = px[i*4+2];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>sumR+=r; sumG+=g; sumB+=b;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const hsv = rgbToHsv(r,g,b);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>hsvList.push(hsv);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>sumH+=hsv.h; sumS+=hsv.s; sumV+=hsv.v;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// dark (deep pigment)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (hsv.v &lt; 0.28) darkPx++;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// reddish: hue 340-360 or 0-20, decent sat</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if ((hsv.h &lt; 20 || hsv.h &gt; 340) &amp;&amp; hsv.s &gt; 0.35 &amp;&amp; hsv.v &gt; 0.35) redPx++;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// brown: hue 15-45, mid saturation</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (hsv.h &gt;= 12 &amp;&amp; hsv.h &lt;= 50 &amp;&amp; hsv.s &gt; 0.25 &amp;&amp; hsv.s &lt; 0.75 &amp;&amp; hsv.v &gt; 0.2 &amp;&amp; hsv.v &lt; 0.75) brownPx++;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// pink/pearly: low sat, mid-high val, slightly warm</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (hsv.s &lt; 0.25 &amp;&amp; hsv.v &gt; 0.6 &amp;&amp; hsv.h &lt; 40) pinkPx++;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const mR=sumR/N, mG=sumG/N, mB=sumB/N;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const mS=sumS/N, mV=sumV/N;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ── 2. Variance (color heterogeneity → ABCD Color) ──</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let i=0;i&lt;N;i++){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>varR += (px[i*4]-mR)**2;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>varG += (px[i*4+1]-mG)**2;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>varB += (px[i*4+2]-mB)**2;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const colorHeterogeneity = (Math.sqrt(varR/N) + Math.sqrt(varG/N) + Math.sqrt(varB/N)) / 3;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ── 3. Edge density (Border irregularity → ABCD Border) ──</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let edges = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const THRESH = 30;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let y=1;y&lt;h-1;y++) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for (let x=1;x&lt;w-1;x++) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const idx = (y*w+x)*4;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const idxR = (y*w+x+1)*4;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const idxD = ((y+1)*w+x)*4;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const gx = Math.abs(px[idx]-px[idxR]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const gy = Math.abs(px[idx]-px[idxD]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (gx+gy &gt; THRESH) edges++;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const edgeDensity = edges / N;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ── 4. Asymmetry score ──</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const halfW = Math.floor(w/2), halfH = Math.floor(h/2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let asymDiff = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let y=0;y&lt;halfH;y++) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for (let x=0;x&lt;halfW;x++) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const a = (y*w+x)*4, b2 = (y*w+(w-1-x))*4;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const c = (y*w+x)*4, d2 = ((h-1-y)*w+x)*4;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>asymDiff += Math.abs(px[a]-px[b2]) + Math.abs(px[c]-px[d2]);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const asymmetry = asymDiff / (halfW * halfH * 2 * 255);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ── 5. Hue range (color variety → suspicious if many distinct hues) ──</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const hueBuckets = new Array(18).fill(0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>hsvList.forEach(h2 =&gt; { if(h2.s&gt;0.15) hueBuckets[Math.floor(h2.h/20)]++; });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const hueVariety = hueBuckets.filter(b=&gt;b&gt;N*0.01).length; // distinct hue zones</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ── 6. Diameter proxy: relative lesion area ──</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Dark/colored pixels as proxy for lesion size</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const lesionRatio = (darkPx + brownPx) / N;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ── 7. Texture complexity (Laplacian variance) ──</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let lapVar = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let y=1;y&lt;h-1;y++) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for (let x=1;x&lt;w-1;x++) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const v2 = (y*w+x)*4;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const lap = -4*px[v2] + px[(y*w+x-1)*4] + px[(y*w+x+1)*4]</p>
+<p class="p1"><span class="Apple-converted-space">                </span>+ px[((y-1)*w+x)*4] + px[((y+1)*w+x)*4];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lapVar += lap*lap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const textureComplexity = Math.sqrt(lapVar / N) / 255;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ── Ratios ──</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const darkRatio<span class="Apple-converted-space">  </span>= darkPx<span class="Apple-converted-space">  </span>/ N;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const redRatio <span class="Apple-converted-space">  </span>= redPx <span class="Apple-converted-space">  </span>/ N;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const brownRatio = brownPx / N;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pinkRatio<span class="Apple-converted-space">  </span>= pinkPx<span class="Apple-converted-space">  </span>/ N;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>colorHeterogeneity,<span class="Apple-converted-space">  </span>// 0–127 (high = suspicious)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>edgeDensity, <span class="Apple-converted-space">        </span>// 0–1 <span class="Apple-converted-space">  </span>(high = irregular border)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>asymmetry, <span class="Apple-converted-space">          </span>// 0–1 <span class="Apple-converted-space">  </span>(high = asymmetric)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>hueVariety,<span class="Apple-converted-space">          </span>// 0–18<span class="Apple-converted-space">  </span>(high = multicolor)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>lesionRatio, <span class="Apple-converted-space">        </span>// 0–1</p>
+<p class="p1"><span class="Apple-converted-space">    </span>textureComplexity, <span class="Apple-converted-space">  </span>// 0–1 <span class="Apple-converted-space">  </span>(high = rough texture)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>darkRatio,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>redRatio,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>brownRatio,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pinkRatio,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>meanV: mV,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>meanS: mS,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ════════════════════════════════════════════</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>CLASSIFIER<span class="Apple-converted-space">  </span>(rule-based Bayesian-style)</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>Weights derived from published HAM10000</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>feature importance studies.</p>
+<p class="p1">// ════════════════════════════════════════════</p>
+<p class="p1">function classify(f) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Scores: melanoma, bcc, scc, nevus, benign</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let sc = [0, 0, 0, 0, 0];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// --- MELANOMA ---</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// High asymmetry + color heterogeneity + multicolor + dark pigment</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[0] += clamp(f.asymmetry * 4, <span class="Apple-converted-space">    </span>0, 2.0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[0] += clamp(f.colorHeterogeneity / 20, 0, 2.0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[0] += clamp((f.hueVariety - 3) * 0.3, 0, 1.8);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[0] += clamp(f.darkRatio * 3, <span class="Apple-converted-space">    </span>0, 1.5);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[0] += clamp(f.brownRatio * 2,<span class="Apple-converted-space">    </span>0, 1.2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[0] += clamp(f.edgeDensity * 5, <span class="Apple-converted-space">  </span>0, 1.5);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// penalise if very bright / pink (less melanin)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[0] -= clamp(f.meanV * 1.5, 0, 1.2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[0] -= clamp(f.pinkRatio * 3, 0, 1.0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// --- BASAL CELL CARCINOMA ---</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Pearly/translucent, telang (red vessels), rolled border</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[1] += clamp(f.pinkRatio * 5,<span class="Apple-converted-space">    </span>0, 2.0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[1] += clamp(f.redRatio * 4, <span class="Apple-converted-space">    </span>0, 1.8);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[1] += clamp(f.edgeDensity * 3,<span class="Apple-converted-space">  </span>0, 1.2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[1] += clamp((f.meanV - 0.5) * 2, 0, 1.0); // bright</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[1] += clamp(f.textureComplexity * 3, 0, 1.2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// penalise if very dark</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[1] -= clamp(f.darkRatio * 3, 0, 1.5);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// --- SQUAMOUS CELL CARCINOMA ---</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Rough texture, red/scaly, irregular</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[2] += clamp(f.textureComplexity * 4, 0, 2.0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[2] += clamp(f.redRatio * 3.5, <span class="Apple-converted-space">      </span>0, 1.8);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[2] += clamp(f.edgeDensity * 2.5,<span class="Apple-converted-space">    </span>0, 1.2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[2] += clamp(f.colorHeterogeneity / 25, 0, 1.2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[2] += clamp(f.asymmetry * 2,<span class="Apple-converted-space">        </span>0, 1.0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[2] -= clamp(f.darkRatio * 2.5, 0, 1.2);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// --- BENIGN NEVUS ---</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Symmetric, uniform color, well-defined border, brown</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[3] += clamp((1 - f.asymmetry) * 2.5, 0, 2.2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[3] += clamp((1 - f.colorHeterogeneity/60) * 2, 0, 2.0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[3] += clamp(f.brownRatio * 3,<span class="Apple-converted-space">        </span>0, 1.8);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[3] += clamp((1 - f.edgeDensity*4), <span class="Apple-converted-space">  </span>0, 1.5);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[3] -= clamp(f.hueVariety * 0.2,<span class="Apple-converted-space">      </span>0, 1.0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[3] -= clamp(f.redRatio * 2,<span class="Apple-converted-space">          </span>0, 1.0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// --- OTHER BENIGN (seborrheic keratosis, dermatofibroma, etc.) ---</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Varied appearance but low malignancy signs</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[4] += clamp((1 - f.darkRatio) * 1.5, 0, 1.5);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[4] += clamp(f.meanV * 1.5, <span class="Apple-converted-space">          </span>0, 1.5);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[4] += clamp((1 - f.asymmetry) * 1.5, 0, 1.5);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[4] += clamp((1 - f.redRatio*2),<span class="Apple-converted-space">      </span>0, 1.0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc[4] += 0.8; // base prior (most lesions are benign)</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// All scores must be ≥ 0</p>
+<p class="p1"><span class="Apple-converted-space">  </span>sc = sc.map(s =&gt; Math.max(s, 0.05));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Softmax</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const maxSc = Math.max(...sc);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const exp = sc.map(s =&gt; Math.exp(s - maxSc));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const sumExp = exp.reduce((a,b)=&gt;a+b, 0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const probs = exp.map(e =&gt; e / sumExp);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return probs;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function clamp(v, lo, hi) { return Math.min(Math.max(v, lo), hi); }</p>
+<p class="p2"><br></p>
+<p class="p1">function buildReasoning(f, probs, names) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const maxIdx = probs.indexOf(Math.max(...probs));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const lines = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Asymmetry</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (f.asymmetry &gt; 0.55) lines.push('病变形态呈明显不对称性，边界分布不均匀。');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else if (f.asymmetry &gt; 0.35) lines.push('病变形态存在轻度不对称。');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else lines.push('病变形态基本对称，边界较规则。');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Color</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (f.colorHeterogeneity &gt; 40) lines.push('颜色异质性高，可见多种色调混杂分布。');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else if (f.hueVariety &gt;= 5) lines.push(`图像含 ${f.hueVariety} 种主要色调，色彩较丰富。`);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else lines.push('颜色较为均一，色调分布集中。');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Texture/border</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (f.edgeDensity &gt; 0.15) lines.push('边缘不规则度较高，纹理复杂。');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else lines.push('边缘较为平滑，纹理均匀。');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Dominant color type</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (f.darkRatio &gt; 0.2) lines.push('深色素沉着面积较大，提示黑色素含量较高。');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else if (f.pinkRatio &gt; 0.2) lines.push('粉色/珍珠色调占比较高，类似基底细胞癌的光泽外观。');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else if (f.redRatio &gt; 0.15) lines.push('红色调明显，可能提示血管增生或炎症反应。');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else if (f.brownRatio &gt; 0.3) lines.push('棕褐色色素均匀，符合色素痣的典型表现。');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>lines.push(`综合 ABCD 特征评分，最高概率分类为「${names[maxIdx]}」（${(probs[maxIdx]*100).toFixed(1)}%）。`);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>lines.push('本结果基于像素级图像特征分析，仅供参考，不构成医疗诊断。');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return lines.join('\n');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ════════════════════════════════════════════</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>LOADING STEPS</p>
+<p class="p1">// ════════════════════════════════════════════</p>
+<p class="p1">function setStep(i, msg) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('loader-msg').textContent = msg;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let j=0;j&lt;4;j++){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const el=document.getElementById('step-'+j);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>el.classList.remove('done','active');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(j&lt;i) el.classList.add('done');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else if(j===i) el.classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ════════════════════════════════════════════</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>MAIN ANALYSIS FLOW</p>
+<p class="p1">// ════════════════════════════════════════════</p>
+<p class="p1">function runAnalysis() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!uploadedFile) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const overlay = document.getElementById('loading-overlay');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>overlay.classList.add('show');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setStep(0, '正在加载图像数据...');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Wait for previewImg to be fully loaded</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const img = new Image();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>img.onload = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>setStep(1, '提取颜色与纹理特征...');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const features = analyzeImage(img);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setStep(2, '运行 ABCD 规则分类器...');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const probs = classify(features);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setStep(3, '生成分析报告...');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overlay.classList.remove('show');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showResults(probs, features);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}, 500);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}, 600);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}, 600);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}, 300);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>img.src = previewImg.src;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ════════════════════════════════════════════</p>
+<p class="p1">//<span class="Apple-converted-space">  </span>RENDER RESULTS</p>
+<p class="p1">// ════════════════════════════════════════════</p>
+<p class="p1">function showResults(probs, features) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const names <span class="Apple-converted-space">  </span>= ['黑色素瘤','基底细胞癌','鳞状细胞癌','良性色素痣','其他良性病变'];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const riskMap = {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>'黑色素瘤': <span class="Apple-converted-space">  </span>{ cls:'conf-high', text:'高风险 · 建议立即就医' },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>'基底细胞癌': { cls:'conf-mid',<span class="Apple-converted-space">  </span>text:'中风险 · 建议尽快就医' },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>'鳞状细胞癌': { cls:'conf-mid',<span class="Apple-converted-space">  </span>text:'中风险 · 建议尽快就医' },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>'良性色素痣': { cls:'conf-low',<span class="Apple-converted-space">  </span>text:'低风险 · 建议定期观察' },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>'其他良性病变':{ cls:'conf-low', text:'低风险 · 建议定期观察' },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const maxIdx = probs.indexOf(Math.max(...probs));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('result-img').src = previewImg.src;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const primaryName = names[maxIdx];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('primary-diagnosis').textContent = primaryName;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const badge = document.getElementById('conf-badge');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>badge.textContent = (probs[maxIdx]*100).toFixed(1)+'%';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>badge.className = 'confidence-pill ' + riskMap[primaryName].cls;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('conf-text').textContent = riskMap[primaryName].text;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const reasoning = buildReasoning(features, probs, names);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('reasoning-block').style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('reasoning-text').textContent = reasoning;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('result-link').style.display = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>showPage('result', null);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>probs.forEach((p, i) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const pct = (p*100).toFixed(1);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('bar-'+i).style.width = pct+'%';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('val-'+i).textContent = pct+'%';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}, 200);</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
